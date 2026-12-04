@@ -22,10 +22,6 @@ Usage:
   gitflow-pr check <ISSUE-KEY | branch>   Find an issue's branch in every repository (read-only)
   gitflow-pr release <X.Y.Z>              Create release/X.Y.Z from develop and open PRs to main
 
-Shortcuts:
-  branch-check <ISSUE-KEY | branch>       Same as "gitflow-pr check"
-  release-start <X.Y.Z>                   Same as "gitflow-pr release"
-
 Run it from the folder that holds your clones, or set GITFLOW_PR_PATH.
 Help for a command: gitflow-pr check --help
 Docs: https://github.com/rafaelfreire83/gitflow-pr`);
