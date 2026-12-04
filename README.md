@@ -88,11 +88,13 @@ If the current folder is itself a repository, only that repository is used.
 ```
 gpr check ABC-123
 gpr check feature/ABC-123-login-page
+gpr check ABC-123 ABC-124 feat/push-notification
 gpr check
 ```
 
 - **With an issue key** (`ABC-123`): looks for `feature/ABC-123-*`, `bugfix/ABC-123-*`, `fix/ABC-123-*` and `hotfix/ABC-123-*` in every repository.
 - **With a branch name**: looks for that exact branch. Use it for branches that do not follow the prefixes.
+- **With several**: one table for each, in the order given. Handy to check every issue of a release at once.
 - **With nothing**: keeps asking for keys until you press Enter on an empty line.
 
 It prints a table in the terminal, one row per repository, followed by the links to each pull request (or to open one). In terminals that support hyperlinks (Windows Terminal, Cmder/ConEmu, iTerm2, VS Code, GNOME Terminal…) the PR number in the table is clickable too (Ctrl+click or Cmd+click):
