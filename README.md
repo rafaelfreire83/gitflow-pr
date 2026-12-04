@@ -95,7 +95,7 @@ gpr check
 - **With a branch name**: looks for that exact branch. Use it for branches that do not follow the prefixes.
 - **With nothing**: keeps asking for keys until you press Enter on an empty line.
 
-It prints a table in the terminal, one row per repository, followed by the links to each pull request (or to open one). Ctrl+click opens them in most terminals:
+It prints a table in the terminal, one row per repository, followed by the links to each pull request (or to open one). In terminals that support hyperlinks (Windows Terminal, Cmder/ConEmu, iTerm2, VS Code, GNOME Terminal…) the PR number in the table is clickable too (Ctrl+click or Cmd+click):
 
 | Column | Meaning |
 |---|---|
@@ -114,7 +114,7 @@ api         8dc371c 2026-11-29 15:30  #12 → develop open  #12: 2 approvals    
 web         85abe03 2026-11-25 20:19  #7 → develop open   #7: 0 approvals, more required    18 not in develop, 2 behind  develop
 admin       no branch                                                                                                    main
 
-Links (Ctrl+click to open):
+Links:
   api  PR #12  https://github.com/acme/api/pull/12
   web  PR #7   https://github.com/acme/web/pull/7
 ```
@@ -192,6 +192,7 @@ Pass them after the command, e.g. `gpr check ABC-123 --path ~/code/acme`. Most c
 | `--allow-patch` | — | off | release |
 | `--yes` | — | off | release: skip the confirmation (for scripts and CI) |
 | `--web` | — | off | check: also open the report in the browser |
+| — | `GITFLOW_PR_HYPERLINKS=0` | on | check: turn off clickable PR numbers if your terminal shows odd characters |
 
 Example for a team that uses `master` and `bugfix/` only:
 
