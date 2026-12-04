@@ -1,0 +1,220 @@
+# gitflow-pr
+
+**Git flow across many GitHub repositories, with pull requests instead of local merges.**
+
+If your product lives in several repositories (API, web app, admin panel…) and your team uses git flow but merges through pull requests, `gitflow-pr` gives you two commands:
+
+| Command | What it does | Changes anything? |
+|---|---|---|
+| `gitflow-pr check ABC-123` | Finds the branch for an issue in **every** repository and opens a report: pull requests, reviews, and whether it is already in `develop` | No, read-only |
+| `gitflow-pr release 1.4.0` | Does `git flow release start` + `publish` in every repository that changed, and **opens a pull request to `main` instead of running `finish`** | Yes, **only after you type YES** |
+
+Repositories are queried in parallel, so checking ten repos takes about as long as checking one.
+
+---
+
+## Why
+
+`git flow release finish` merges into `main` and `develop` on your machine, tags, and pushes. That breaks as soon as you:
+
+- protect `main` and `develop` so that changes only land through reviewed pull requests, or
+- tag only after the deploy, or
+- have the same release spread over several repositories.
+
+`gitflow-pr` keeps the git flow branch model (`develop`, `main`, `release/*`, `feature/*`, `hotfix/*`) and replaces the local merge with a pull request on GitHub.
+
+---
+
+## Requirements
+
+Works on **Windows, macOS and Linux**.
+
+- **Node.js** 16 or later (comes with npm and npx)
+- **Git**
+- **GitHub CLI** (`gh`), logged in: `gh auth login`
+- Your repositories cloned side by side in one folder, with `origin` pointing to GitHub:
+
+```
+~/code/acme/
+├── api/
+├── web/
+└── admin/
+```
+
+---
+
+## Install
+
+```
+npm install -g github:rafaelfreire83/gitflow-pr
+```
+
+Update with the same command. Install a specific version with `github:rafaelfreire83/gitflow-pr#v1.0.0`.
+Uninstall with `npm uninstall -g gitflow-pr`.
+
+### Or run it without installing
+
+```
+npx github:rafaelfreire83/gitflow-pr check ABC-123
+npx github:rafaelfreire83/gitflow-pr release 1.4.0
+```
+
+---
+
+## Quick start
+
+```
+cd ~/code/acme
+gitflow-pr check ABC-123
+gitflow-pr release 1.4.0
+```
+
+To run it from anywhere, tell it where your clones are:
+
+```
+# macOS / Linux
+export GITFLOW_PR_PATH=~/code/acme
+
+# Windows (cmd or PowerShell), saved for your user; open a new terminal afterwards
+setx GITFLOW_PR_PATH C:\code\acme
+```
+
+If the current folder is itself a repository, only that repository is used.
+
+---
+
+## `gitflow-pr check`
+
+Shortcut: `branch-check`
+
+```
+gitflow-pr check ABC-123
+gitflow-pr check feature/ABC-123-login-page
+gitflow-pr check
+```
+
+- **With an issue key** (`ABC-123`): looks for `feature/ABC-123-*`, `bugfix/ABC-123-*`, `fix/ABC-123-*` and `hotfix/ABC-123-*` in every repository.
+- **With a branch name**: looks for that exact branch. Use it for branches that do not follow the prefixes.
+- **With nothing**: keeps asking for keys until you press Enter on an empty line.
+
+It opens an HTML report in your browser, one row per repository:
+
+| Column | Meaning |
+|---|---|
+| Branch | Branch found. A warning appears at the top if the name differs between repositories |
+| Last commit | Hash, date, author and message |
+| Pull request | Number, target branch, and state: open, merged, closed or draft |
+| Reviews | Approvals and who requested changes. Green when GitHub considers the PR approved |
+| In develop? | "in develop", or how many commits are still missing from it |
+| Local | Branch checked out in your local clone |
+
+Only the latest report is kept in your temp folder. Use `--no-open` to just print its path.
+
+---
+
+## `gitflow-pr release`
+
+Shortcut: `release-start`
+
+```
+gitflow-pr release 1.4.0
+gitflow-pr release
+```
+
+### What it does
+
+1. **Analyzes** every repository in parallel (read-only) and prints the plan:
+
+   | Action | When |
+   |---|---|
+   | create branch + PR | `develop` has commits that `main` does not |
+   | open PR | `release/X.Y.Z` already exists but has no pull request |
+   | already done | the branch and the pull request already exist |
+   | no changes | `develop` has nothing new; the repository is left out |
+   | blocked | tag `vX.Y.Z` already exists |
+
+2. **Warns** you when:
+   - `main` has commits that were never merged back into `develop`;
+   - another `release/*` or `hotfix/*` pull request to `main` is still open.
+3. **Lists the issue keys** found in the commit messages, so you can check them against your issue tracker.
+4. **Asks for confirmation.** Type `YES` and it creates `release/X.Y.Z` from `develop` and opens a pull request titled `Release X.Y.Z` to `main`, directly on GitHub. Your local clones are not touched.
+
+### What it does not do
+
+- **No merge.** The pull request is reviewed and merged on GitHub, under your branch protection rules.
+- **No tag.** Tag `vX.Y.Z` after you deploy, the way your team prefers.
+- **No hotfix.** A version with patch > 0 (e.g. `1.4.1`) is refused, because in git flow a hotfix starts from `main`. Use `--allow-patch` if your releases do use patch numbers.
+
+### Dry run
+
+Run `gitflow-pr release 1.4.0` and answer anything other than `YES`. You see the plan and nothing is created.
+
+### Undo
+
+Until the pull request is merged: close it and delete the `release/X.Y.Z` branch on GitHub.
+
+---
+
+## A full release, end to end
+
+1. Feature branches get reviewed pull requests to `develop`.
+2. Pick what goes into the release; merge those pull requests into `develop`.
+3. `gitflow-pr check ABC-123` for each issue, to confirm every repository is ready.
+4. Test `develop` (regression).
+5. `gitflow-pr release 1.4.0`.
+6. Review and merge each `Release 1.4.0` pull request into `main`.
+7. Deploy, tag `v1.4.0`, and merge `main` back into `develop`.
+
+---
+
+## Options
+
+Pass them after the command, e.g. `gitflow-pr check ABC-123 --path ~/code/acme`. Most can also be set once with an environment variable. Run `gitflow-pr check --help` or `gitflow-pr release --help` for the full list.
+
+| Option | Environment variable | Default | Used by |
+|---|---|---|---|
+| `--path` | `GITFLOW_PR_PATH` | current folder | both |
+| `--develop` | `GITFLOW_PR_DEVELOP` | `develop` | both |
+| `--main` | `GITFLOW_PR_MAIN` | `main` | release |
+| `--prefixes` | `GITFLOW_PR_PREFIXES` | `feature,bugfix,fix,hotfix` | check |
+| `--tag-prefix` | `GITFLOW_PR_TAG_PREFIX` | `v` | release |
+| `--key-pattern` | `GITFLOW_PR_KEY_PATTERN` | Jira-style keys such as `ABC-123` | release |
+| `--parallel` | — | `8` | both: lower it if GitHub rate-limits you |
+| `--allow-patch` | — | off | release |
+| `--yes` | — | off | release: skip the confirmation (for scripts and CI) |
+| `--no-open` | — | off | check: do not open the browser |
+
+Example for a team that uses `master` and `bugfix/` only:
+
+```
+gitflow-pr release 2.0.0 --main master
+gitflow-pr check PROJ-42 --prefixes bugfix
+```
+
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Log in to GitHub CLI first` | Run `gh auth login` |
+| `No GitHub repositories found` | Run it from the folder that holds your clones, or set `GITFLOW_PR_PATH` |
+| `GitHub CLI (gh) not found` | Install it from [cli.github.com](https://cli.github.com) |
+| A branch named `feat/...` is not found by key | Add the prefix: `--prefixes feat,fix` or `GITFLOW_PR_PREFIXES=feat,fix`, or pass the full branch name |
+| Wrong issue keys in the release list | Adjust `--key-pattern` to your tracker's key format |
+| Some repositories fail with HTTP 403 / 429 | Rate limit: use `--parallel 4` |
+
+---
+
+## How it works
+
+- Repositories are found by reading the `origin` remote of each Git folder; nothing is configured per repository.
+- Plain Node.js, no dependencies. All GitHub access goes through `gh`, with your own login and permissions.
+- `check` uses the GitHub API to list matching branches, compare them with `develop`, and read pull requests and reviews.
+- `release` creates the branch with the Git refs API (same as `git flow release start` + `publish`) and opens the pull request with `gh pr create`.
+
+---
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,43 @@
+{
+  "name": "gitflow-pr",
+  "version": "1.0.0",
+  "description": "Git flow across many GitHub repositories, with pull requests instead of local merges. Works on Windows, macOS and Linux.",
+  "keywords": [
+    "cli",
+    "git-flow",
+    "gitflow",
+    "github",
+    "linux",
+    "macos",
+    "monorepo-alternative",
+    "multi-repo",
+    "npx",
+    "pull-request",
+    "release",
+    "windows"
+  ],
+  "homepage": "https://github.com/rafaelfreire83/gitflow-pr#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafaelfreire83/gitflow-pr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rafaelfreire83/gitflow-pr/issues"
+  },
+  "bin": {
+    "gitflow-pr": "bin/gitflow-pr.js",
+    "branch-check": "bin/branch-check.js",
+    "release-start": "bin/release-start.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "author": "Rafael Freire",
+  "license": "MIT"
+}
