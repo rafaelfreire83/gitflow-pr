@@ -85,8 +85,6 @@ If the current folder is itself a repository, only that repository is used.
 
 ## `gitflow-pr check`
 
-Shortcut: `branch-check`
-
 ```
 gitflow-pr check ABC-123
 gitflow-pr check feature/ABC-123-login-page
@@ -113,8 +111,6 @@ Only the latest report is kept in your temp folder. Use `--no-open` to just prin
 ---
 
 ## `gitflow-pr release`
-
-Shortcut: `release-start`
 
 ```
 gitflow-pr release 1.4.0
