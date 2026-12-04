@@ -1,6 +1,6 @@
 {
   "name": "gitflow-pr",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "Git flow across many GitHub repositories, with pull requests instead of local merges. Works on Windows, macOS and Linux.",
   "keywords": [
     "cli",
@@ -25,7 +25,7 @@
     "url": "https://github.com/rafaelfreire83/gitflow-pr/issues"
   },
   "bin": {
-    "gitflow-pr": "bin/gitflow-pr.js"
+    "gpr": "bin/gpr.js"
   },
   "files": [
     "bin",

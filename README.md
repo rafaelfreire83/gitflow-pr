@@ -6,8 +6,8 @@ If your product lives in several repositories (API, web app, admin panel…) and
 
 | Command | What it does | Changes anything? |
 |---|---|---|
-| `gitflow-pr check ABC-123` | Finds the branch for an issue in **every** repository and opens a report: pull requests, reviews, and whether it is already in `develop` | No, read-only |
-| `gitflow-pr release 1.4.0` | Does `git flow release start` + `publish` in every repository that changed, and **opens a pull request to `main` instead of running `finish`** | Yes, **only after you type YES** |
+| `gpr check ABC-123` | Finds the branch for an issue in **every** repository and opens a report: pull requests, reviews, and whether it is already in `develop` | No, read-only |
+| `gpr release 1.4.0` | Does `git flow release start` + `publish` in every repository that changed, and **opens a pull request to `main` instead of running `finish`** | Yes, **only after you type YES** |
 
 Repositories are queried in parallel, so checking ten repos takes about as long as checking one.
 
@@ -49,14 +49,14 @@ Works on **Windows, macOS and Linux**.
 npm install -g github:rafaelfreire83/gitflow-pr
 ```
 
-Update with the same command. Install a specific version with `github:rafaelfreire83/gitflow-pr#v1.0.0`.
+This installs the `gpr` command. Update with the same command. Install a specific version with `github:rafaelfreire83/gitflow-pr#v1.0.0`.
 Uninstall with `npm uninstall -g gitflow-pr`.
 
 ### Or run it without installing
 
 ```
-npx github:rafaelfreire83/gitflow-pr check ABC-123
-npx github:rafaelfreire83/gitflow-pr release 1.4.0
+npx github:rafaelfreire83/gpr check ABC-123
+npx github:rafaelfreire83/gpr release 1.4.0
 ```
 
 ---
@@ -65,8 +65,8 @@ npx github:rafaelfreire83/gitflow-pr release 1.4.0
 
 ```
 cd ~/code/acme
-gitflow-pr check ABC-123
-gitflow-pr release 1.4.0
+gpr check ABC-123
+gpr release 1.4.0
 ```
 
 To run it from anywhere, tell it where your clones are:
@@ -83,12 +83,12 @@ If the current folder is itself a repository, only that repository is used.
 
 ---
 
-## `gitflow-pr check`
+## `gpr check`
 
 ```
-gitflow-pr check ABC-123
-gitflow-pr check feature/ABC-123-login-page
-gitflow-pr check
+gpr check ABC-123
+gpr check feature/ABC-123-login-page
+gpr check
 ```
 
 - **With an issue key** (`ABC-123`): looks for `feature/ABC-123-*`, `bugfix/ABC-123-*`, `fix/ABC-123-*` and `hotfix/ABC-123-*` in every repository.
@@ -110,11 +110,11 @@ Only the latest report is kept in your temp folder. Use `--no-open` to just prin
 
 ---
 
-## `gitflow-pr release`
+## `gpr release`
 
 ```
-gitflow-pr release 1.4.0
-gitflow-pr release
+gpr release 1.4.0
+gpr release
 ```
 
 ### What it does
@@ -143,7 +143,7 @@ gitflow-pr release
 
 ### Dry run
 
-Run `gitflow-pr release 1.4.0` and answer anything other than `YES`. You see the plan and nothing is created.
+Run `gpr release 1.4.0` and answer anything other than `YES`. You see the plan and nothing is created.
 
 ### Undo
 
@@ -155,9 +155,9 @@ Until the pull request is merged: close it and delete the `release/X.Y.Z` branch
 
 1. Feature branches get reviewed pull requests to `develop`.
 2. Pick what goes into the release; merge those pull requests into `develop`.
-3. `gitflow-pr check ABC-123` for each issue, to confirm every repository is ready.
+3. `gpr check ABC-123` for each issue, to confirm every repository is ready.
 4. Test `develop` (regression).
-5. `gitflow-pr release 1.4.0`.
+5. `gpr release 1.4.0`.
 6. Review and merge each `Release 1.4.0` pull request into `main`.
 7. Deploy, tag `v1.4.0`, and merge `main` back into `develop`.
 
@@ -165,7 +165,7 @@ Until the pull request is merged: close it and delete the `release/X.Y.Z` branch
 
 ## Options
 
-Pass them after the command, e.g. `gitflow-pr check ABC-123 --path ~/code/acme`. Most can also be set once with an environment variable. Run `gitflow-pr check --help` or `gitflow-pr release --help` for the full list.
+Pass them after the command, e.g. `gpr check ABC-123 --path ~/code/acme`. Most can also be set once with an environment variable. Run `gpr check --help` or `gpr release --help` for the full list.
 
 | Option | Environment variable | Default | Used by |
 |---|---|---|---|
@@ -183,8 +183,8 @@ Pass them after the command, e.g. `gitflow-pr check ABC-123 --path ~/code/acme`.
 Example for a team that uses `master` and `bugfix/` only:
 
 ```
-gitflow-pr release 2.0.0 --main master
-gitflow-pr check PROJ-42 --prefixes bugfix
+gpr release 2.0.0 --main master
+gpr check PROJ-42 --prefixes bugfix
 ```
 
 ---
