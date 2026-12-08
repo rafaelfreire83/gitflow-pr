@@ -191,7 +191,7 @@ Tries an issue on your computer, in one step:
 
 Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
 
-The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row. Tick the apps that *Switch and start* should bring up (the choice is remembered); with none ticked it starts the apps of the changed repositories.
+The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row. Tick the apps that *Switch and start* should bring up (the choice is remembered); with none ticked it starts the apps of the changed repositories. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab with the issue filled in.
 
 ### Configuring the apps
 
