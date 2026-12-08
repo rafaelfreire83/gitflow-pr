@@ -2,11 +2,12 @@
 
 **Git flow across many GitHub repositories, with pull requests instead of local merges.**
 
-If your product lives in several repositories (API, web app, admin panel…) and your team uses git flow but merges through pull requests, `gitflow-pr` gives you two commands:
+If your product lives in several repositories (API, web app, admin panel…) and your team uses git flow but merges through pull requests, `gitflow-pr` gives you three commands:
 
 | Command | What it does | Changes anything? |
 |---|---|---|
 | `gpr check ABC-123` | Finds the branch for an issue in **every** repository and opens a report: pull requests, reviews, and whether it is already in `develop` | No, read-only |
+| `gpr ui` | Opens a search page in your browser: type keys or branches and see the same report as `gpr check` | No, read-only |
 | `gpr release 1.4.0` | Does `git flow release start` + `publish` in every repository that changed, and **opens a pull request to `main` instead of running `finish`** | Yes, **only after you type YES** |
 
 Repositories are queried in parallel, so checking ten repos takes about as long as checking one.
@@ -122,6 +123,20 @@ Links:
 ```
 
 The BRANCH column appears only when the name differs between repositories. Add `--web` to also open the same report as a page in your browser.
+
+---
+
+## `gpr ui`
+
+```
+gpr ui
+```
+
+Opens a search page in your browser. Type one or more issue keys or branch names, press Enter, and you get the same tables as `gpr check`, with clickable pull requests. Your last searches stay as shortcuts under the search box.
+
+- The page is served only on your computer (`http://127.0.0.1:4517`, or the next free port) and uses your own `gh` login. Nothing is sent anywhere else.
+- Leave the terminal open while you use it; press Ctrl+C there to stop.
+- Options: `--port`, `--no-open`, plus the same `--path`, `--develop`, `--prefixes` and `--parallel` as `gpr check`.
 
 ---
 
