@@ -154,6 +154,10 @@ The *Release* tab does what `gpr release` does, in the page:
 
 The plan is checked again right before creating, so a stale page cannot create something that changed in the meantime. Patch versions (`X.Y.Z` with `Z > 0`) are refused unless you tick *allow a patch version*, as with `--allow-patch`.
 
+### Dark mode
+
+The page opens in dark mode. Use the *light mode* / *dark mode* link at the top to switch; the browser remembers your choice. The `gpr check --web` report is dark too (set `GITFLOW_PR_THEME=light` for a light one).
+
 ### Language
 
 The page follows your browser's language, and the `gpr check --web` report follows your system's. English and Portuguese are available. To force one, set `GITFLOW_PR_LANG` to `en` or `pt`. The terminal output is always in English.
