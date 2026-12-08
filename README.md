@@ -152,6 +152,8 @@ The *Release* tab does what `gpr release` does, in the page:
 3. If something will be created, type the version again in the confirmation box. **Create release** only turns on when it matches.
 4. The page lists the pull requests it opened, with links, and any repository that failed.
 
+A release only takes what `develop` changed and `main` does not have yet: the comparison looks at the files, not only at the commits. A repository whose `develop` is ahead only by commits that change no file (typically the merge that brought `main` back into `develop`) shows as *no changes* and gets no release branch.
+
 The plan is checked again right before creating, so a stale page cannot create something that changed in the meantime. Patch versions (`X.Y.Z` with `Z > 0`) are refused unless you tick *allow a patch version*, as with `--allow-patch`.
 
 ### Dark mode
