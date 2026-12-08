@@ -148,8 +148,9 @@ As you type, it suggests issue keys and branch names taken from the branches of 
 The *Release* tab does what `gpr release` does, in the page:
 
 1. Type the version (for example `1.4.0`) and click **Show plan**. Nothing is changed yet. You see, for each repository, what will happen (*create branch + PR*, *open PR*, *already done*, *no changes* or *blocked*), why, the issue keys found in the commits, and any warning (for example `main` not merged back into `develop`, or another pull request to `main` still open).
-2. If something will be created, type the version again in the confirmation box. **Create release** only turns on when it matches.
-3. The page lists the pull requests it opened, with links, and any repository that failed.
+2. Not every repository has to go in. Each repository with changes has an *Include* box, ticked by default; untick the ones that stay out of this release. The issue keys and the confirmation follow what is ticked.
+3. If something will be created, type the version again in the confirmation box. **Create release** only turns on when it matches.
+4. The page lists the pull requests it opened, with links, and any repository that failed.
 
 The plan is checked again right before creating, so a stale page cannot create something that changed in the meantime. Patch versions (`X.Y.Z` with `Z > 0`) are refused unless you tick *allow a patch version*, as with `--allow-patch`.
 
@@ -251,6 +252,8 @@ Pass them after the command, e.g. `gpr check ABC-123 --path ~/code/acme`. Most c
 | — | `GITFLOW_PR_LANG` | browser or system language | ui, check --web: `en` or `pt` |
 | `--jira-url` | `GITFLOW_PR_JIRA_URL` | none | all: turns issue keys into links to Jira |
 | `--parallel` | — | `8` | both: lower it if GitHub rate-limits you |
+| `--only` | — | all with changes | release: only these repositories, e.g. `--only api,web` |
+| `--skip` | — | none | release: leave these repositories out |
 | `--allow-patch` | — | off | release |
 | `--yes` | — | off | release: skip the confirmation (for scripts and CI) |
 | `--web` | — | off | check: also open the report in the browser |
