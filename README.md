@@ -134,6 +134,8 @@ gpr ui
 
 Opens a search page in your browser. Type one or more issue keys or branch names, press Enter, and you get the same tables as `gpr check`, with clickable pull requests. Searches that found a branch stay as shortcuts under the search box; remove one with its ×, or all of them with *clear*.
 
+When you search for more than one key or branch, each result comes as a collapsible block whose header already shows the essentials (repositories with the branch, open PRs, PRs without approval, commits not in `develop`, different branch names). Use *expand all* / *collapse all* above the blocks. Repositories without the branch are listed in a single line.
+
 As you type, it suggests issue keys and branch names taken from the branches of your repositories, with how many repositories have each one. Use ↑/↓ and Enter or Tab to pick, Esc to close. The list is cached for a minute; use the *refresh* link under the box to reload it.
 
 - The page is served only on your computer (`http://127.0.0.1:4517`, or the next free port) and uses your own `gh` login. Nothing is sent anywhere else.
