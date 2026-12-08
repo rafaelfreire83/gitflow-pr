@@ -164,6 +164,20 @@ Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-compan
 
 ---
 
+## `gpr sync`
+
+```
+gpr sync
+```
+
+Lists, in every repository, the commits that are in `main` but not in `develop`, for example a hotfix that was never merged back. For each repository it shows the commits (newest first, merge commits in gray), the issue keys in them, and whether a pull request back to `develop` is open (from `main` or from a `hotfix/` branch). When there is none, it gives the link to open one. Read-only.
+
+The same check is in the *Main → develop* tab of `gpr ui`.
+
+Options: `--path`, `--develop`, `--main`, `--key-pattern`, `--jira-url`, `--parallel`.
+
+---
+
 ## `gpr shortcut`
 
 ```
