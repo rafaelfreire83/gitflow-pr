@@ -233,8 +233,22 @@ The apps live in the `run` section of the config file (`%APPDATA%\gitflow-pr\con
 | `apps[].env` | Environment variables for the app, such as the API address |
 | `apps[].install` | Install command. Default `npm ci`; `false` to skip |
 | `apps[].lockfile` | File whose change triggers the install. Default `package-lock.json` |
+| `vars` | Values the apps share, such as the API address or a tenant. `{NAME}` in an app's `command`, `env` or `url` is replaced by `vars.NAME` |
+| `presets` | Named sets of `vars`, offered as buttons on the page, e.g. `{ "staging": { "API": "https://api.staging.example.com" } }` |
 
 `gpr run --stop` and a restart stop whatever listens on the app's port, so give each app a port no other program uses.
+
+### Changing the server without editing the apps
+
+Put the values that change between tests in `run.vars` and refer to them in the apps:
+
+```json
+"vars": { "API": "https://api.dev.example.com", "TENANT": "acme" },
+"presets": { "dev": { "API": "https://api.dev.example.com" }, "staging": { "API": "https://api.staging.example.com" } },
+"apps": [ { "name": "web", "port": 3000, "command": "npm run dev", "env": { "API_URL": "{API}", "TENANT": "{TENANT}" } } ]
+```
+
+The *Server* box on the *Run locally* tab shows each value, which apps use it, and a button per preset. *Save and restart* writes the new values to the config and restarts the running apps that use them. In the terminal: `gpr run --vars` shows them and `gpr run --set API=https://...,TENANT=acme` changes them. A value that contains a `block` entry is refused.
 
 ---
 
