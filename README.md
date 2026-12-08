@@ -153,6 +153,10 @@ The *Release* tab does what `gpr release` does, in the page:
 
 The plan is checked again right before creating, so a stale page cannot create something that changed in the meantime. Patch versions (`X.Y.Z` with `Z > 0`) are refused unless you tick *allow a patch version*, as with `--allow-patch`.
 
+### Language
+
+The page follows your browser's language, and the `gpr check --web` report follows your system's. English and Portuguese are available. To force one, set `GITFLOW_PR_LANG` to `en` or `pt`. The terminal output is always in English.
+
 ### Links to Jira (optional)
 
 Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-company.atlassian.net`) and issue keys become links: next to each result title in the page and in `gpr check --web`, in the Release tab, and in the release summary in the terminal. The address stays on your computer; nothing is sent to Jira.
@@ -244,6 +248,7 @@ Pass them after the command, e.g. `gpr check ABC-123 --path ~/code/acme`. Most c
 | `--prefixes` | `GITFLOW_PR_PREFIXES` | `feature,bugfix,fix,hotfix` | check |
 | `--tag-prefix` | `GITFLOW_PR_TAG_PREFIX` | `v` | release |
 | `--key-pattern` | `GITFLOW_PR_KEY_PATTERN` | Jira-style keys such as `ABC-123` | release |
+| — | `GITFLOW_PR_LANG` | browser or system language | ui, check --web: `en` or `pt` |
 | `--jira-url` | `GITFLOW_PR_JIRA_URL` | none | all: turns issue keys into links to Jira |
 | `--parallel` | — | `8` | both: lower it if GitHub rate-limits you |
 | `--allow-patch` | — | off | release |
