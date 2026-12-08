@@ -141,7 +141,21 @@ As you type, it suggests issue keys and branch names taken from the branches of 
 - The page is served only on your computer (`http://127.0.0.1:4517`, or the next free port) and uses your own `gh` login. Nothing is sent anywhere else.
 - Leave the terminal open while you use it; press Ctrl+C there, or use the *stop* link on the page, to stop it. Running it again while it is already running refreshes the tab that is already open instead of opening a new one (its title blinks so you can spot it; browsers do not let a page bring its own tab to the front). A tab left open after the server stopped comes back by itself when you start it again.
 - `--auto-stop` makes it stop by itself about a minute after the page is closed.
-- Options: `--port`, `--no-open`, `--auto-stop`, plus the same `--path`, `--develop`, `--prefixes` and `--parallel` as `gpr check`.
+- Options: `--port`, `--no-open`, `--auto-stop`, plus the same `--path`, `--develop`, `--prefixes`, `--jira-url` and `--parallel` as `gpr check`.
+
+### Release tab
+
+The *Release* tab does what `gpr release` does, in the page:
+
+1. Type the version (for example `1.4.0`) and click **Show plan**. Nothing is changed yet. You see, for each repository, what will happen (*create branch + PR*, *open PR*, *already done*, *no changes* or *blocked*), why, the issue keys found in the commits, and any warning (for example `main` not merged back into `develop`, or another pull request to `main` still open).
+2. If something will be created, type the version again in the confirmation box. **Create release** only turns on when it matches.
+3. The page lists the pull requests it opened, with links, and any repository that failed.
+
+The plan is checked again right before creating, so a stale page cannot create something that changed in the meantime. Patch versions (`X.Y.Z` with `Z > 0`) are refused unless you tick *allow a patch version*, as with `--allow-patch`.
+
+### Links to Jira (optional)
+
+Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-company.atlassian.net`) and issue keys become links: next to each result title in the page and in `gpr check --web`, in the Release tab, and in the release summary in the terminal. The address stays on your computer; nothing is sent to Jira.
 
 ---
 
@@ -230,6 +244,7 @@ Pass them after the command, e.g. `gpr check ABC-123 --path ~/code/acme`. Most c
 | `--prefixes` | `GITFLOW_PR_PREFIXES` | `feature,bugfix,fix,hotfix` | check |
 | `--tag-prefix` | `GITFLOW_PR_TAG_PREFIX` | `v` | release |
 | `--key-pattern` | `GITFLOW_PR_KEY_PATTERN` | Jira-style keys such as `ABC-123` | release |
+| `--jira-url` | `GITFLOW_PR_JIRA_URL` | none | all: turns issue keys into links to Jira |
 | `--parallel` | — | `8` | both: lower it if GitHub rate-limits you |
 | `--allow-patch` | — | off | release |
 | `--yes` | — | off | release: skip the confirmation (for scripts and CI) |
