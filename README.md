@@ -168,6 +168,17 @@ Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-compan
 
 ---
 
+## Choosing the repositories (no clone needed)
+
+By default gitflow-pr works with the clones in a folder (`--path` / `GITFLOW_PR_PATH`). You can instead pick the repositories straight from GitHub, with no clone and no folder:
+
+- In `gpr ui`, open the *Repositories* tab: it lists every repository your GitHub login can see, grouped by owner. Tick the ones you want and click *Save selection*. When there is no folder and no list yet, the page opens on this tab.
+- Or in the terminal: `gpr repos --set owner/a,owner/b`. `gpr repos --available` lists what you can pick, `gpr repos` shows what is in use, and `gpr repos --clear` goes back to the folder.
+
+The list is saved on your computer (`%APPDATA%\gitflow-pr\config.json` on Windows, `~/.config/gitflow-pr/config.json` elsewhere) and every command uses it. `GITFLOW_PR_REPOS=owner/a,owner/b` overrides it. Everything else works the same; only the *Local* column of `gpr check` needs a clone, and it is still filled in when one of the repositories is cloned in the folder.
+
+---
+
 ## `gpr sync`
 
 ```
