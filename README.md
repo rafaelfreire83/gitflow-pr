@@ -187,11 +187,11 @@ Tries an issue on your computer, in one step:
 1. Stops if any local clone has uncommitted changes. Nothing is touched.
 2. Fetches every clone. Where the issue's branch exists, switches to it; the other clones go to `main` (fast-forward only, so local commits are never lost).
 3. Installs dependencies when the lock file changed since the last install.
-4. Starts the apps of the changed repositories, each in its own window on Windows (in the background with a log file elsewhere). An app that was still running from an earlier issue is restarted.
+4. Starts the apps of the changed repositories in the background, with no terminal window; each one writes a log file. An app that was still running from an earlier issue is restarted.
 
-Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
+Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --log web` shows the end of an app's log, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
 
-The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row. Tick the apps that *Switch and start* should bring up (the choice is remembered); with none ticked it starts the apps of the changed repositories. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab with the issue filled in.
+The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row and a *log* link that shows the app's output, refreshed every few seconds. Tick the apps that *Switch and start* should bring up (the choice is remembered); with none ticked it starts the apps of the changed repositories. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab with the issue filled in.
 
 ### Configuring the apps
 
@@ -222,6 +222,7 @@ The apps live in the `run` section of the config file (`%APPDATA%\gitflow-pr\con
 | `base` | Branch for the clones that do not have the issue's branch. Default `main` |
 | `block` | Addresses an app must never use, such as production. An app whose command or `env` contains one is not started |
 | `generated` | Files the apps rewrite when they start. They are put back as committed and never count as uncommitted changes |
+| `windows` | `true` to open each app in its own terminal window on Windows instead of in the background |
 | `dirs` | Extra clones to switch that are not in the repository list |
 | `apps[].name` | Name shown in the terminal and the page |
 | `apps[].repo` | `owner/name`: the app starts when this repository has the issue's branch |
