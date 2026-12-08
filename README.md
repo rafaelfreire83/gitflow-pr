@@ -144,6 +144,24 @@ As you type, it suggests issue keys and branch names taken from the branches of 
 
 ---
 
+## `gpr shortcut`
+
+```
+gpr shortcut
+```
+
+Creates a **gitflow-pr** icon that opens `gpr ui` with a double click. Run it once.
+
+| System | Where the icon goes |
+|---|---|
+| Windows | Desktop and Start menu (find it with the Windows key) |
+| macOS | Desktop (`gitflow-pr.command`) |
+| Linux | Applications menu, and the Desktop if there is one |
+
+The icon opens `gpr ui` for the folder in `GITFLOW_PR_PATH`. If that variable is not set, run `gpr shortcut` from the folder that holds your clones, or pass `--path`. Close the terminal window to stop it. Remove the icon with `gpr shortcut --remove`.
+
+---
+
 ## `gpr release`
 
 ```
