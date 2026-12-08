@@ -176,6 +176,8 @@ Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-compan
 ```
 gpr run ABC-123
 gpr run ABC-123 --all
+gpr run ABC-123 --apps web,admin
+gpr run --up web
 gpr run --stop
 gpr run --reset
 ```
@@ -187,9 +189,9 @@ Tries an issue on your computer, in one step:
 3. Installs dependencies when the lock file changed since the last install.
 4. Starts the apps of the changed repositories, each in its own window on Windows (in the background with a log file elsewhere). An app that was still running from an earlier issue is restarted.
 
-Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, and `--no-start` only switches branches.
+Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
 
-The *Run locally* tab of `gpr ui` does the same, with the list of apps, their addresses, whether each one is running, and a *stop* link.
+The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row. Tick the apps that *Switch and start* should bring up (the choice is remembered); with none ticked it starts the apps of the changed repositories.
 
 ### Configuring the apps
 
