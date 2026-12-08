@@ -139,7 +139,7 @@ When you search for more than one key or branch, each result comes as a collapsi
 As you type, it suggests issue keys and branch names taken from the branches of your repositories, with how many repositories have each one. Use ↑/↓ and Enter or Tab to pick, Esc to close. The list is cached for a minute; use the *refresh* link under the box to reload it.
 
 - The page is served only on your computer (`http://127.0.0.1:4517`, or the next free port) and uses your own `gh` login. Nothing is sent anywhere else.
-- Leave the terminal open while you use it; press Ctrl+C there, or use the *stop* link on the page, to stop it. Running it again while it is already running just reopens the page.
+- Leave the terminal open while you use it; press Ctrl+C there, or use the *stop* link on the page, to stop it. Running it again while it is already running refreshes the tab that is already open instead of opening a new one (its title blinks so you can spot it; browsers do not let a page bring its own tab to the front). A tab left open after the server stopped comes back by itself when you start it again.
 - `--auto-stop` makes it stop by itself about a minute after the page is closed.
 - Options: `--port`, `--no-open`, `--auto-stop`, plus the same `--path`, `--develop`, `--prefixes` and `--parallel` as `gpr check`.
 
@@ -153,7 +153,7 @@ gpr shortcut
 
 Creates a **gitflow-pr** icon that opens the `gpr ui` page with a double click. Run it once.
 
-On Windows and Linux the icon runs **without a terminal window**. The server stops by itself about a minute after you close the page, or right away with the *stop* link on the page. Double-clicking again while it runs just reopens the page. If something prevents it from starting (for example, `gh` not logged in), a page with the error opens instead. Use `gpr shortcut --terminal` if you prefer to keep a terminal window.
+On Windows and Linux the icon runs **without a terminal window**. The server stops by itself about a minute after you close the page, or right away with the *stop* link on the page. Double-clicking again refreshes the tab that is already open instead of opening another one. If something prevents it from starting (for example, `gh` not logged in), a page with the error opens instead. Use `gpr shortcut --terminal` if you prefer to keep a terminal window.
 
 | System | Where the icon goes |
 |---|---|
