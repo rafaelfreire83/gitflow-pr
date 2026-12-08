@@ -110,7 +110,7 @@ It prints a table in the terminal, one row per repository, followed by the links
 | Local | Branch checked out in your local clone |
 
 ```
-Branch for ABC-123: feature/ABC-123-login  2 of 3 repositories have the branch · compared with develop · 1.2 s
+ABC-123: feature/ABC-123-login  2 of 3 repositories have the branch · compared with develop · 1.2 s
 
 REPOSITORY  LAST COMMIT               PULL REQUEST        REVIEWS                           IN DEVELOP?                 LOCAL
 api         8dc371c 2026-11-29 15:30  #12 → develop open  #12: 2 approvals                  in develop                  develop
