@@ -2,7 +2,7 @@
 'use strict';
 const { version } = require('../package.json');
 
-const commands = { check: 'check', release: 'release', ui: 'ui' };
+const commands = { check: 'check', release: 'release', ui: 'ui', shortcut: 'shortcut' };
 const [cmd, ...rest] = process.argv.slice(2);
 
 if (cmd === '-v' || cmd === '--version' || cmd === 'version') {
@@ -22,6 +22,7 @@ Usage:
   gpr check <ISSUE-KEY | branch>   Find an issue's branch in every repository (read-only)
   gpr release <X.Y.Z>              Create release/X.Y.Z from develop and open PRs to main
   gpr ui                           Open a search page in the browser for gpr check
+  gpr shortcut                     Create a desktop icon that opens gpr ui
 
 Run it from the folder that holds your clones, or set GITFLOW_PR_PATH.
 Help for a command: gpr check --help
