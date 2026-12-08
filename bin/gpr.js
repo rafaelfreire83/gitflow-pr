@@ -2,7 +2,7 @@
 'use strict';
 const { version } = require('../package.json');
 
-const commands = { check: 'check', release: 'release', ui: 'ui', shortcut: 'shortcut', sync: 'sync' };
+const commands = { check: 'check', release: 'release', ui: 'ui', shortcut: 'shortcut', sync: 'sync', repos: 'repos' };
 const [cmd, ...rest] = process.argv.slice(2);
 
 if (cmd === '-v' || cmd === '--version' || cmd === 'version') {
@@ -24,8 +24,9 @@ Usage:
   gpr sync                         List commits in main that are not in develop (read-only)
   gpr ui                           Open the page in the browser (branches, release, main -> develop)
   gpr shortcut                     Create a desktop icon that opens gpr ui
+  gpr repos                        Choose the repositories to work with (from GitHub, no clone needed)
 
-Run it from the folder that holds your clones, or set GITFLOW_PR_PATH.
+Run it from the folder that holds your clones, set GITFLOW_PR_PATH, or choose the repositories with gpr repos.
 Help for a command: gpr check --help
 Docs: https://github.com/rafaelfreire83/gitflow-pr`);
   process.exit(unknown ? 1 : 0);
