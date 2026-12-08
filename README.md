@@ -132,7 +132,7 @@ The BRANCH column appears only when the name differs between repositories. Add `
 gpr ui
 ```
 
-Opens a search page in your browser. Type one or more issue keys or branch names, press Enter, and you get the same tables as `gpr check`, with clickable pull requests. Your last searches stay as shortcuts under the search box.
+Opens a search page in your browser. Type one or more issue keys or branch names, press Enter, and you get the same tables as `gpr check`, with clickable pull requests. Searches that found a branch stay as shortcuts under the search box; remove one with its ×, or all of them with *clear*.
 
 As you type, it suggests issue keys and branch names taken from the branches of your repositories, with how many repositories have each one. Use ↑/↓ and Enter or Tab to pick, Esc to close. The list is cached for a minute; use the *refresh* link under the box to reload it.
 
