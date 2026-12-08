@@ -2,12 +2,13 @@
 
 **Git flow across many GitHub repositories, with pull requests instead of local merges.**
 
-If your product lives in several repositories (API, web app, admin panel…) and your team uses git flow but merges through pull requests, `gitflow-pr` gives you three commands:
+If your product lives in several repositories (API, web app, admin panel…) and your team uses git flow but merges through pull requests, `gitflow-pr` gives you these commands:
 
 | Command | What it does | Changes anything? |
 |---|---|---|
 | `gpr check ABC-123` | Finds the branch for an issue in **every** repository and opens a report: pull requests, reviews, and whether it is already in `develop` | No, read-only |
 | `gpr ui` | Opens a search page in your browser: type keys or branches and see the same report as `gpr check` | No, read-only |
+| `gpr run ABC-123` | Switches your local clones to the issue's branch and starts the apps on your machine, to try it before the merge | Local clones only; nothing is pushed |
 | `gpr release 1.4.0` | Does `git flow release start` + `publish` in every repository that changed, and **opens a pull request to `main` instead of running `finish`** | Yes, **only after you type YES** |
 
 Repositories are queried in parallel, so checking ten repos takes about as long as checking one.
@@ -167,6 +168,70 @@ The page follows your browser's language, and the `gpr check --web` report follo
 ### Links to Jira (optional)
 
 Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-company.atlassian.net`) and issue keys become links: next to each result title in the page and in `gpr check --web`, in the Release tab, and in the release summary in the terminal. The address stays on your computer; nothing is sent to Jira.
+
+---
+
+## `gpr run`
+
+```
+gpr run ABC-123
+gpr run ABC-123 --all
+gpr run --stop
+gpr run --reset
+```
+
+Tries an issue on your computer, in one step:
+
+1. Stops if any local clone has uncommitted changes. Nothing is touched.
+2. Fetches every clone. Where the issue's branch exists, switches to it; the other clones go to `main` (fast-forward only, so local commits are never lost).
+3. Installs dependencies when the lock file changed since the last install.
+4. Starts the apps of the changed repositories, each in its own window on Windows (in the background with a log file elsewhere). An app that was still running from an earlier issue is restarted.
+
+Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, and `--no-start` only switches branches.
+
+The *Run locally* tab of `gpr ui` does the same, with the list of apps, their addresses, whether each one is running, and a *stop* link.
+
+### Configuring the apps
+
+The apps live in the `run` section of the config file (`%APPDATA%\gitflow-pr\config.json` on Windows, `~/.config/gitflow-pr/config.json` elsewhere), so nothing about your product goes into gitflow-pr itself:
+
+```json
+{
+  "run": {
+    "base": "main",
+    "block": ["api.example.com"],
+    "generated": ["src/routeTree.gen.ts"],
+    "apps": [
+      {
+        "name": "Web",
+        "repo": "acme/web",
+        "dir": "C:/code/acme/web",
+        "port": 3001,
+        "command": "npm run dev -- --port 3001",
+        "env": { "VITE_API_URL": "https://api-dev.example.com" }
+      }
+    ]
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `base` | Branch for the clones that do not have the issue's branch. Default `main` |
+| `block` | Addresses an app must never use, such as production. An app whose command or `env` contains one is not started |
+| `generated` | Files the apps rewrite when they start. They are put back as committed and never count as uncommitted changes |
+| `dirs` | Extra clones to switch that are not in the repository list |
+| `apps[].name` | Name shown in the terminal and the page |
+| `apps[].repo` | `owner/name`: the app starts when this repository has the issue's branch |
+| `apps[].dir` | Folder of the clone. Optional when the clone is in `--path` |
+| `apps[].port` | Port the app listens on. Used for the status, to stop it, and for the default address |
+| `apps[].url` | Address to open. Default `http://localhost:<port>` |
+| `apps[].command` | Command that starts the app, run in its folder |
+| `apps[].env` | Environment variables for the app, such as the API address |
+| `apps[].install` | Install command. Default `npm ci`; `false` to skip |
+| `apps[].lockfile` | File whose change triggers the install. Default `package-lock.json` |
+
+`gpr run --stop` and a restart stop whatever listens on the app's port, so give each app a port no other program uses.
 
 ---
 
