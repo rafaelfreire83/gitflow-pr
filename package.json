@@ -1,6 +1,6 @@
 {
   "name": "gitflow-pr",
-  "version": "2.19.0",
+  "version": "2.19.1",
   "description": "Git flow across many GitHub repositories, with pull requests instead of local merges. Works on Windows, macOS and Linux.",
   "keywords": [
     "cli",
