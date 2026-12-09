@@ -171,16 +171,6 @@ Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-compan
 
 ---
 
-### Open it like a desktop app
-
-The page can be installed as an app: in Edge, Chrome or Brave use *Install app* (address bar or browser menu). To have `gpr ui` and the `gpr shortcut` icon always open it in a window of its own, with no address bar, add to the config file:
-
-```json
-"ui": { "app": true, "browser": "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe" }
-```
-
-`browser` is any Chromium browser; without it, Edge on Windows and Chrome elsewhere.
-
 ## `gpr run`
 
 ```
@@ -201,7 +191,7 @@ Tries an issue on your computer, in one step:
 
 Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --log web` shows the end of an app's log, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
 
-The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row and a *log* link that shows the app's output, refreshed every few seconds. The address opens the app in the browser you are using, where a PWA can be installed from the address bar. With `run.openAs: "app"`, each running app also gets an *open as app* link that opens it in a window with no address bar (Edge on Windows by default, or `run.browser`; `apps[].window`, e.g. `"420,860"`, sets its size). *Switch and start* starts the apps of the changed repositories; to start one more, use its *start* link. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab and runs it for that issue. The repositories on the issue's branch are highlighted at the top of the result.
+The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row and a *log* link that shows the app's output, refreshed every few seconds. *Switch and start* starts the apps of the changed repositories; to start one more, use its *start* link. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab and runs it for that issue. The repositories on the issue's branch are highlighted at the top of the result.
 
 ### Configuring the apps
 
