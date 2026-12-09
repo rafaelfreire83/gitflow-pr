@@ -181,6 +181,8 @@ The page can be installed as an app: in Edge, Chrome or Brave use *Install app* 
 
 `browser` is any Chromium browser; without it, Edge on Windows and Chrome elsewhere.
 
+A window opened with `--app` shows the browser's icon in the taskbar. For the gitflow-pr icon there, like any installed app: run `gpr shortcut --startup` (Windows), which keeps `gpr ui` running in the background from sign-in, then install the page from the browser (*Install app*) and open it from the taskbar or the Start menu. `gpr shortcut --startup --remove` undoes it.
+
 ## `gpr run`
 
 ```
