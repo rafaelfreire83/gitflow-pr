@@ -171,6 +171,16 @@ Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-compan
 
 ---
 
+### Open it like a desktop app
+
+The page can be installed as an app: in Edge, Chrome or Brave use *Install app* (address bar or browser menu). To have `gpr ui` and the `gpr shortcut` icon always open it in a window of its own, with no address bar, add to the config file:
+
+```json
+"ui": { "app": true, "browser": "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe" }
+```
+
+`browser` is any Chromium browser; without it, Edge on Windows and Chrome elsewhere.
+
 ## `gpr run`
 
 ```
@@ -187,11 +197,11 @@ Tries an issue on your computer, in one step:
 1. Stops if any local clone has uncommitted changes. Nothing is touched.
 2. Fetches every clone. Where the issue's branch exists, switches to it; the other clones go to `main` (fast-forward only, so local commits are never lost).
 3. Installs dependencies when the lock file changed since the last install.
-4. Starts the apps of the changed repositories, each in its own window on Windows (in the background with a log file elsewhere). An app that was still running from an earlier issue is restarted.
+4. Starts the apps of the changed repositories in the background, with no terminal window; each one writes a log file. An app that was still running from an earlier issue is restarted.
 
-Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
+Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --log web` shows the end of an app's log, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
 
-The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row. Tick the apps that *Switch and start* should bring up (the choice is remembered); with none ticked it starts the apps of the changed repositories.
+The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row and a *log* link that shows the app's output, refreshed every few seconds. The address opens the app in the browser you are using, where a PWA can be installed from the address bar. With `run.openAs: "app"`, each running app also gets an *open as app* link that opens it in a window with no address bar (Edge on Windows by default, or `run.browser`; `apps[].window`, e.g. `"420,860"`, sets its size). *Switch and start* starts the apps of the changed repositories; to start one more, use its *start* link. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab and runs it for that issue. The repositories on the issue's branch are highlighted at the top of the result.
 
 ### Configuring the apps
 
@@ -222,6 +232,7 @@ The apps live in the `run` section of the config file (`%APPDATA%\gitflow-pr\con
 | `base` | Branch for the clones that do not have the issue's branch. Default `main` |
 | `block` | Addresses an app must never use, such as production. An app whose command or `env` contains one is not started |
 | `generated` | Files the apps rewrite when they start. They are put back as committed and never count as uncommitted changes |
+| `windows` | `true` to open each app in its own terminal window on Windows instead of in the background |
 | `dirs` | Extra clones to switch that are not in the repository list |
 | `apps[].name` | Name shown in the terminal and the page |
 | `apps[].repo` | `owner/name`: the app starts when this repository has the issue's branch |
@@ -232,8 +243,24 @@ The apps live in the `run` section of the config file (`%APPDATA%\gitflow-pr\con
 | `apps[].env` | Environment variables for the app, such as the API address |
 | `apps[].install` | Install command. Default `npm ci`; `false` to skip |
 | `apps[].lockfile` | File whose change triggers the install. Default `package-lock.json` |
+| `vars` | Values the apps share, such as the API address or a tenant. `{NAME}` in an app's `command`, `env` or `url` is replaced by `vars.NAME` |
+| `presets` | Named sets of `vars`, offered as buttons on the page, e.g. `{ "staging": { "API": "https://api.staging.example.com" } }` |
+| `ports` | A fixed set of ports the apps share, e.g. `[3000, 3001]` when the API only accepts those. Each app gets a free one when it starts, through `{PORT}` in its `command`, `env` or `url` (`apps[].port` is then ignored). When every port is taken, the page offers to stop a running app and start the new one in its place |
+| `onlyAppRepos` | `true`: only the clones that have an app switch branches. The others, such as servers used through their cloud address, stay as they are; the result shows when they have the issue's branch |
 
 `gpr run --stop` and a restart stop whatever listens on the app's port, so give each app a port no other program uses.
+
+### Changing the server without editing the apps
+
+Put the values that change between tests in `run.vars` and refer to them in the apps:
+
+```json
+"vars": { "API": "https://api.dev.example.com", "TENANT": "acme" },
+"presets": { "dev": { "API": "https://api.dev.example.com" }, "staging": { "API": "https://api.staging.example.com" } },
+"apps": [ { "name": "web", "port": 3000, "command": "npm run dev", "env": { "API_URL": "{API}", "TENANT": "{TENANT}" } } ]
+```
+
+The *Server* box on the *Run locally* tab shows each value, which apps use it, and a button per preset. *Save and restart* writes the new values to the config and restarts the running apps that use them. In the terminal: `gpr run --vars` shows them and `gpr run --set API=https://...,TENANT=acme` changes them. A value that contains a `block` entry is refused.
 
 ---
 
