@@ -171,6 +171,16 @@ Set `GITFLOW_PR_JIRA_URL` to your Jira address (for example `https://your-compan
 
 ---
 
+### Open it like a desktop app
+
+The page can be installed as an app: in Edge, Chrome or Brave use *Install app* (address bar or browser menu). To have `gpr ui` and the `gpr shortcut` icon always open it in a window of its own, with no address bar, add to the config file:
+
+```json
+"ui": { "app": true, "browser": "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe" }
+```
+
+`browser` is any Chromium browser; without it, Edge on Windows and Chrome elsewhere.
+
 ## `gpr run`
 
 ```
