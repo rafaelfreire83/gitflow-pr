@@ -233,12 +233,19 @@ The apps live in the `run` section of the config file (`%APPDATA%\gitflow-pr\con
 | `apps[].env` | Environment variables for the app, such as the API address |
 | `apps[].install` | Install command. Default `npm ci`; `false` to skip |
 | `apps[].lockfile` | File whose change triggers the install. Default `package-lock.json` |
+| `apps[].icon` | `.png` or `.ico` file or address for the app's icon made by `gpr shortcut --app` |
+| `apps[].window` | Size of the window opened as an app, e.g. `"420,860"` |
+| `browser` | Chromium browser used to open apps in a window of their own (default `msedge` on Windows) |
 | `vars` | Values the apps share, such as the API address or a tenant. `{NAME}` in an app's `command`, `env` or `url` is replaced by `vars.NAME` |
 | `presets` | Named sets of `vars`, offered as buttons on the page, e.g. `{ "staging": { "API": "https://api.staging.example.com" } }` |
 | `ports` | A fixed set of ports the apps share, e.g. `[3000, 3001]` when the API only accepts those. Each app gets a free one when it starts, through `{PORT}` in its `command`, `env` or `url` (`apps[].port` is then ignored). When every port is taken, the page offers to stop a running app and start the new one in its place |
 | `onlyAppRepos` | `true`: only the clones that have an app switch branches. The others, such as servers used through their cloud address, stay as they are; the result shows when they have the issue's branch |
 
 `gpr run --stop` and a restart stop whatever listens on the app's port, so give each app a port no other program uses.
+
+### Icons for the apps
+
+`gpr shortcut --app web,admin` makes one icon per app on the Desktop and in the Start menu (Windows). A double click starts the app if it is not running, on the branch checked out now and on a free port, and opens it in a window of its own, like an installed app. `gpr run --open web` does the same from the terminal. `gpr shortcut --app web --remove` takes the icon away.
 
 ### Changing the server without editing the apps
 
