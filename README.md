@@ -191,7 +191,7 @@ Tries an issue on your computer, in one step:
 
 Nothing is pushed and no pull request is touched. `gpr run --status` shows the apps and whether they are running, `gpr run --log web` shows the end of an app's log, `gpr run --stop` stops them (all, or the names given), `gpr run --reset` puts every clone back on `main`, `--no-start` only switches branches, `--apps web,admin` starts those apps whether their repository changed or not, and `--up web` starts an app on what is checked out now, without switching.
 
-The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row and a *log* link that shows the app's output, refreshed every few seconds. *Switch and start* starts the apps of the changed repositories; to start one more, use its *start* link. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab with the issue filled in.
+The *Run locally* tab of `gpr ui` does the same. Its list of apps shows the address and whether each one is running, with a *start* or *stop* link on each row and a *log* link that shows the app's output, refreshed every few seconds. *Switch and start* starts the apps of the changed repositories; to start one more, use its *start* link. The issue box suggests keys and branches as you type, like the *Branches* tab, and every search result there has a *Run locally* link that opens this tab and runs it for that issue. The repositories on the issue's branch are highlighted at the top of the result.
 
 ### Configuring the apps
 
@@ -235,6 +235,8 @@ The apps live in the `run` section of the config file (`%APPDATA%\gitflow-pr\con
 | `apps[].lockfile` | File whose change triggers the install. Default `package-lock.json` |
 | `vars` | Values the apps share, such as the API address or a tenant. `{NAME}` in an app's `command`, `env` or `url` is replaced by `vars.NAME` |
 | `presets` | Named sets of `vars`, offered as buttons on the page, e.g. `{ "staging": { "API": "https://api.staging.example.com" } }` |
+| `ports` | A fixed set of ports the apps share, e.g. `[3000, 3001]` when the API only accepts those. Each app gets a free one when it starts, through `{PORT}` in its `command`, `env` or `url` (`apps[].port` is then ignored). When every port is taken, the page offers to stop a running app and start the new one in its place |
+| `onlyAppRepos` | `true`: only the clones that have an app switch branches. The others, such as servers used through their cloud address, stay as they are; the result shows when they have the issue's branch |
 
 `gpr run --stop` and a restart stop whatever listens on the app's port, so give each app a port no other program uses.
 
