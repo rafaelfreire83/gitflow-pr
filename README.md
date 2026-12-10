@@ -137,6 +137,13 @@ Opens a search page in your browser. Type one or more issue keys or branch names
 
 When you search for more than one key or branch, each result comes as a collapsible block whose header already shows the essentials (repositories with the branch, open PRs, PRs without approval, commits not in `develop`, different branch names). Use *expand all* / *collapse all* above the blocks. Repositories without the branch are listed in a single line.
 
+To share a result with someone who does not run `gpr`, use the buttons above it:
+
+- *Copy for chat* copies the result with the pull request and Jira links. Teams, Slack and Outlook get a small table with clickable links; WhatsApp gets plain text, with the URLs written out (it makes them clickable).
+- *Download page* saves the result as a single `.html` file that opens in any browser, with clickable links and the time it was generated. Send the file; it does not need `gpr` or your computer.
+
+Both share exactly what is on the screen (the last search). Opening the links still needs the person's own access to GitHub and Jira.
+
 As you type, it suggests issue keys and branch names taken from the branches of your repositories, with how many repositories have each one. Use ↑/↓ and Enter or Tab to pick, Esc to close. The list is cached for a minute; use the *refresh* link under the box to reload it.
 
 - The page is served only on your computer (`http://127.0.0.1:4517`, or the next free port) and uses your own `gh` login. Nothing is sent anywhere else.
