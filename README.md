@@ -139,7 +139,7 @@ When you search for more than one key or branch, each result comes as a collapsi
 
 To share a result with someone who does not run `gpr`, use the buttons above it:
 
-- *Copy for chat* copies the result with the pull request and Jira links. Teams, Slack and Outlook get a small table with clickable links; WhatsApp gets plain text, with the URLs written out (it makes them clickable).
+- *Copy for chat* copies only the issue and, for each repository, its branch, pull requests and approvals, with the PR and Jira links. Teams, Slack and Outlook get a short list with clickable links; WhatsApp gets plain text, with the URLs written out (it makes them clickable).
 - *Download page* saves the result as a single `.html` file that opens in any browser, with clickable links and the time it was generated. Send the file; it does not need `gpr` or your computer.
 
 Both share exactly what is on the screen (the last search). Opening the links still needs the person's own access to GitHub and Jira.
